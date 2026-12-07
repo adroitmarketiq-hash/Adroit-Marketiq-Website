@@ -1,9 +1,9 @@
 /* ==========================================================================
    Adroit Marketiq — forms
-   Enquiry form (contact.html) and subscribe form (insights.html).
+   Enquiry form (/contact) and subscribe form (/insights).
    Validates in the browser, posts to the form's action with fetch(), and
    shows the server's answer in place. Without JavaScript the forms still post
-   normally and the server redirects to thank-you.html.
+   normally and the server redirects to /thank-you.
    ========================================================================== */
 
 (function () {
@@ -60,7 +60,7 @@
     status.classList.toggle('is-error', Boolean(isError));
   }
 
-  /* contact.html?service=seo&industry=retail pre-selects the service and records the industry */
+  /* /contact?service=seo&industry=retail pre-selects the service and records the industry */
   function prefill(form) {
     var params = new URLSearchParams(location.search);
     var service = params.get('service');

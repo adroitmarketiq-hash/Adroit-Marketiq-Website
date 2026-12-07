@@ -194,8 +194,8 @@
   }
 
   function pageLabel(url) {
-    var file = url.pathname.split('/').pop() || 'index.html';
-    var link = document.querySelector('.menu__link[href="' + file + '"]');
+    var route = url.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+    var link = document.querySelector('.menu__link[href="' + route + '"]');
     return link ? link.textContent.trim() : '';
   }
 
@@ -218,7 +218,7 @@
       if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
       // Same page (with or without a hash) is handled by the anchor scroller.
       if (url.pathname === location.pathname && url.search === location.search) return;
-      if (!/(\.html|\/)$/.test(url.pathname)) return;
+      if (!/\.html$/.test(url.pathname) && /\.[^/]+$/.test(url.pathname)) return;
 
       event.preventDefault();
       closeMenu(true);

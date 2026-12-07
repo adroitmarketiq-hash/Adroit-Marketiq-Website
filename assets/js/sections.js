@@ -326,7 +326,7 @@
         });
       });
 
-      // Deep link: industries.html?industry=travel
+      // Deep link: /industries?industry=travel
       var wanted = new URLSearchParams(location.search).get('industry');
       if (wanted) {
         each(tabs, function (tab, i) {

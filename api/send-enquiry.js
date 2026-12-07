@@ -1,13 +1,13 @@
 /**
  * Adroit Marketiq — form endpoint (Vercel serverless function)
  *
- * Receives the enquiry form (contact.html) and the subscribe form (insights.html)
+ * Receives the enquiry form (contact) and the subscribe form (insights)
  * and emails them through Google SMTP using Nodemailer.
  *
  *   POST form_type=enquiry    full_name, email, phone, service, message, industry
  *   POST form_type=subscribe  email
  *
- * Replies with JSON when called by fetch(); otherwise redirects to /thank-you.html
+ * Replies with JSON when called by fetch(); otherwise redirects to /thank-you
  * or prints a short error page.
  *
  * Settings come from environment variables (Vercel → Project → Settings → Environment Variables).
@@ -82,7 +82,7 @@ function respond(req, res, status, ok, message, errors = {}, extra = {}) {
 
   if (ok) {
     res.statusCode = 303;
-    res.setHeader('Location', '/thank-you.html');
+    res.setHeader('Location', '/thank-you');
     res.end();
     return;
   }
@@ -96,7 +96,7 @@ function respond(req, res, status, ok, message, errors = {}, extra = {}) {
       '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101C35;color:#F5F7FB;font:16px/1.6 system-ui,sans-serif}' +
       'main{max-width:34rem;padding:2rem}h1{font-size:2rem;line-height:1.1;margin:0 0 1rem}a{color:#56C5F5}li{margin:.3rem 0}</style></head>' +
       `<body><main><h1>Your message was not sent.</h1><p>${escapeHtml(message)}</p>${items ? `<ul>${items}</ul>` : ''}` +
-      '<p><a href="/contact.html#enquiry">Go back to the form</a></p></main></body></html>'
+      '<p><a href="/contact#enquiry">Go back to the form</a></p></main></body></html>'
   );
 }
 

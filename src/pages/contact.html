@@ -42,7 +42,7 @@
 
         <!-- Posts to the form endpoint set in src/site.config.json ("formEndpoint"), which emails
              the enquiry through Google SMTP. Works without JavaScript too (plain POST, then a
-             redirect to thank-you.html). -->
+             redirect to /thank-you). -->
         <form class="enquiry" id="enquiry" action="{{site.formEndpoint}}" method="post" novalidate data-form="enquiry">
           <h2 class="enquiry__title">Tell us about your project</h2>
 
@@ -99,7 +99,7 @@
               <span class="btn__label">Send enquiry</span>
               <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </button>
-            <p class="enquiry__privacy">We use these details only to reply to your enquiry. See our <a class="link link--always" href="legal.html#privacy">privacy policy</a>.</p>
+            <p class="enquiry__privacy">We use these details only to reply to your enquiry. See our <a class="link link--always" href="/legal#privacy">privacy policy</a>.</p>
           </div>
 
           <p class="form-status" role="status" aria-live="polite" data-form-status></p>

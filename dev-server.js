@@ -99,6 +99,7 @@ http
     let file = path.normalize(path.join(ROOT, pathname));
     if (!file.startsWith(ROOT)) return notFound(res); // no escaping the project folder
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    if (!path.extname(pathname) && !fs.existsSync(file)) file += '.html';
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return notFound(res);
     sendFile(res, file);
   })

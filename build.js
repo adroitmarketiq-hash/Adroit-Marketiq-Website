@@ -55,7 +55,7 @@ function buildHelpers(site) {
     // Until a real number is supplied the WhatsApp button falls back to the contact page.
     whatsappHref: hasWhatsapp
       ? `https://wa.me/${digits}?text=${encodeURIComponent(site.whatsappMessage || '')}`
-      : 'contact.html#enquiry',
+      : '/contact#enquiry',
     whatsappAttrs: hasWhatsapp ? 'target="_blank" rel="noopener"' : 'data-whatsapp-pending',
     whatsappLabel: hasWhatsapp ? 'Chat with us on WhatsApp' : 'Message us (WhatsApp number to be added)',
     emailHtml: isSet(site.email)
@@ -119,7 +119,7 @@ function build() {
       index: true,
       ...meta,
       file: name,
-      url: `${site.domain}/${name === 'index.html' ? '' : name}`,
+      url: `${site.domain}/${name === 'index.html' ? '' : name.replace(/\.html$/, '')}`,
     };
     page.robots = page.index ? 'index, follow' : 'noindex, follow';
     page.scripts = (meta.scripts || [])
