@@ -64,7 +64,9 @@ function buildHelpers(site) {
     phoneHtml: isSet(site.phone)
       ? `<a class="link" href="tel:${escapeHtml(String(site.phone).replace(/[^\d+]/g, ''))}">${escapeHtml(site.phone)}</a>`
       : pending('Phone number'),
-    addressHtml: isSet(site.address) ? escapeHtml(site.address) : pending('Office address'),
+    addressHtml: isSet(site.address)
+      ? `<a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(String(site.address).trim())}" target="_blank" rel="noopener">${escapeHtml(site.address)}</a>`
+      : pending('Office address'),
     socialLinks,
     sameAs: JSON.stringify(socialUrls),
   };
