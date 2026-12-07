@@ -37,7 +37,7 @@ function buildHelpers(site) {
   const hasWhatsapp = isSet(site.whatsapp) && digits.length > 6;
   const pending = (label) => `<span class="pending">${label} to be added</span>`;
 
-  const socialNames = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', youtube: 'YouTube' };
+  const socialNames = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn' };
   const socialLinks = Object.entries(socialNames)
     .map(([key, label]) => {
       const url = site.social && site.social[key];
@@ -47,6 +47,9 @@ function buildHelpers(site) {
         : `<li><span class="social-link is-pending" title="${label} profile link to be added in src/site.config.json">${icon}<span>${label}</span></span></li>`;
     })
     .join('\n          ');
+  const socialUrls = Object.keys(socialNames)
+    .map((key) => site.social && site.social[key])
+    .filter(isSet);
 
   return {
     // Until a real number is supplied the WhatsApp button falls back to the contact page.
@@ -63,7 +66,7 @@ function buildHelpers(site) {
       : pending('Phone number'),
     addressHtml: isSet(site.address) ? escapeHtml(site.address) : pending('Office address'),
     socialLinks,
-    sameAs: JSON.stringify(Object.values(site.social || {}).filter(isSet)),
+    sameAs: JSON.stringify(socialUrls),
   };
 }
 
